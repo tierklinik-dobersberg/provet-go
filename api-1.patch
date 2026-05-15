@@ -1,0 +1,331 @@
+--- ./api-1-original.yaml	2026-05-15 09:02:46.736809005 +0200
++++ ./api-1.yaml	2026-05-14 20:20:32.201243952 +0200
+@@ -52796,12 +52796,6 @@
+             basis by including a fields[TYPE] query parameter.
+           explode: true
+           style: deepObject
+-        - in: path
+-          name: provet_id
+-          schema:
+-            type: string
+-          description: Provet instance ID.
+-          required: true
+         - in: query
+           name: result_type
+           schema:
+@@ -52826,41 +52820,17 @@
+           description: ""
+         "400":
+           description: bad request
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+         "401":
+           description: not authorized
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+         "403":
+           description: "[Forbidden](https://jsonapi.org/format/#crud-creating-responses-4\
+             03)"
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+         "404":
+           description: not found
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+         "406":
+           description: not acceptable
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+         "429":
+           description: too many requests
+-          content:
+-            application/vnd.api+json:
+-              schema:
+-                $ref: "#/components/schemas/failure"
+       summary: Get Search
+   /settings/department/:
+     get:
+@@ -63920,7 +63890,7 @@
+           description: Original ID from source system
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           description: Human-readable invoice number from source
+           maxLength: 100
+         original_provet_invoice_id:
+@@ -64064,7 +64034,7 @@
+           description: Original ID from source system
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           minLength: 1
+           description: Human-readable invoice number from source
+           maxLength: 100
+@@ -64432,7 +64402,7 @@
+           description: Source system name (e.g. VETERA, or custom).
+           maxLength: 50
+         source_invoice_number:
+-          type: string
++          type: integer
+           maxLength: 100
+         client_id:
+           type: integer
+@@ -64646,7 +64616,7 @@
+           description: Original invoice ID from the source system (unique per source).
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           description: Human-readable invoice number (e.g. RG-1079).
+           maxLength: 100
+         client_id:
+@@ -64813,7 +64783,7 @@
+           description: Original invoice ID from the source system (unique per source).
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           minLength: 1
+           description: Human-readable invoice number (e.g. RG-1079).
+           maxLength: 100
+@@ -65403,7 +65373,7 @@
+           description: Original invoice ID from the source system (unique per source).
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           description: Human-readable invoice number (e.g. RG-1079).
+           maxLength: 100
+         client_id:
+@@ -65570,7 +65540,7 @@
+           description: Original invoice ID from the source system (unique per source).
+           maxLength: 100
+         source_invoice_number:
+-          type: string
++          type: integer
+           minLength: 1
+           description: Human-readable invoice number (e.g. RG-1079).
+           maxLength: 100
+@@ -67953,7 +67923,9 @@
+           readOnly: true
+           description: Timestamp when consultation was last modified
+         custom_fields:
+-          type: string
++          type: array
++          items:
++            type: string
+         referring_organization:
+           type: string
+           format: uri
+@@ -68698,7 +68670,9 @@
+           readOnly: true
+           description: Timestamp when consultation was last modified
+         custom_fields:
+-          type: string
++          type: array
++          items:
++            type: string
+         referring_organization:
+           type: string
+           format: uri
+@@ -68710,7 +68684,9 @@
+           nullable: true
+           description: URL to veterinarian who referred this consultation
+         templates_used:
+-          type: string
++          type: array
++          items:
++            type: object
+           readOnly: true
+         appointment:
+           type: string
+@@ -72052,7 +72028,7 @@
+           type: integer
+           readOnly: true
+         invoice_number:
+-          type: string
++          type: integer
+           readOnly: true
+         status:
+           type: string
+@@ -72149,7 +72125,7 @@
+           type: integer
+           readOnly: true
+         invoice_number:
+-          type: string
++          type: integer
+           readOnly: true
+         status:
+           type: string
+@@ -73342,16 +73318,32 @@
+           type: string
+           readOnly: true
+         address_info:
+-          type: string
++          type: object
++          properties:
++            city:
++              type: string
++            phone:
++              type: string
++            state:
++              type: string
++            street_address_1:
++              type: string
++            street_address_2:
++              type: string
++            zip_code:
++              type: string
+           readOnly: true
+         logo:
+           type: string
+           readOnly: true
+         social_links:
+-          type: string
++          type: object
++          properties:
++            facebook:
++              type: string
+           readOnly: true
+         allow_nhp_processing:
+-          type: string
++          type: boolean
+           readOnly: true
+       required:
+         - active_item_list
+@@ -82147,7 +82139,7 @@
+             - $ref: "#/components/schemas/Nested"
+           readOnly: true
+         invoice_number:
+-          type: string
++          type: integer
+           readOnly: true
+         invoice_prefix:
+           type: string
+@@ -82737,7 +82729,7 @@
+           readOnly: true
+           nullable: true
+         invoice_number:
+-          type: string
++          type: integer
+           readOnly: true
+           description: Invoice number (unique within prefix)
+         invoice_prefix:
+@@ -82753,7 +82745,7 @@
+           type: string
+           readOnly: true
+         status:
+-          type: string
++          type: integer
+           readOnly: true
+           description: "Invoice status: 0=Draft, 1=Sent, 2=Open, 3=Finalized, 4=Invoicing,
+             99=Voided"
+@@ -82976,13 +82968,13 @@
+           description: Receiver's VAT number
+           maxLength: 255
+         total:
+-          type: string
++          type: number
+           readOnly: true
+         total_vat:
+-          type: string
++          type: number
+           readOnly: true
+         total_with_vat:
+-          type: string
++          type: number
+           readOnly: true
+         due_sum:
+           type: number
+@@ -86310,9 +86302,8 @@
+           nullable: true
+           maxLength: 255
+         invoice_number:
+-          type: string
++          type: integer
+           nullable: true
+-          maxLength: 255
+         invoice_type:
+           nullable: true
+           minimum: 0
+@@ -86440,7 +86431,7 @@
+           nullable: true
+           maxLength: 255
+         invoice_number:
+-          type: string
++          type: integer
+           nullable: true
+           maxLength: 255
+         invoice_type:
+@@ -86553,7 +86544,7 @@
+           nullable: true
+           maxLength: 255
+         invoice_number:
+-          type: string
++          type: integer
+           nullable: true
+           maxLength: 255
+         invoice_type:
+@@ -86664,7 +86655,7 @@
+           nullable: true
+           maxLength: 255
+         invoice_number:
+-          type: string
++          type: number
+           nullable: true
+           maxLength: 255
+         invoice_type:
+@@ -89175,11 +89166,6 @@
+             [type](https://jsonapi.org/format/#document-resource-object-identification)
+             member is used to describe resource objects that share common
+             attributes and relationships.
+-        links:
+-          type: object
+-          properties:
+-            self:
+-              $ref: "#/components/schemas/link"
+         id:
+           type: string
+         attributes:
+@@ -97440,9 +97426,7 @@
+           description: Source system name (e.g. VETERA, or custom).
+           maxLength: 50
+         source_invoice_number:
+-          type: string
+-          minLength: 1
+-          maxLength: 100
++          type: integer
+         client_id:
+           type: integer
+         patient_ids:
+@@ -105467,7 +105451,7 @@
+           nullable: true
+           minLength: 1
+         invoice_number:
+-          type: integer
++          type: number
+           maximum: 9223372036854776000
+           minimum: -9223372036854776000
+           format: int64
+@@ -106377,7 +106361,8 @@
+             3},{"display_name": "Female, neutered","value": 4},{"display_name":
+             "Unknown","value": 0}'
+         weight:
+-          type: string
++          type: number
++          format: double
+           readOnly: true
+           description: Patient's weight in kilograms
+         old_patient_id:
