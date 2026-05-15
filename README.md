@@ -4,13 +4,32 @@ A golang library for interacting with the REST API of Provet Cloud.
 The client itself is generated using oapi-codegen on hte api-1.yaml file.
 Note the the OpenAPI Spec from Provet does contain a few issues so the file has been manually fixed and a patch for found problems has been submitted to Provet.
 
-Current API Version: Provet Rest API v0.1
+Current API Version: [Provet Rest API v0.1](https://developers.provetcloud.com/restapi/0.1/)
 
 
 **Note:** This project is not associated with Provet-Cloud in anyway. Please report any issues here.
 
 
 ## Usage
+
+### Generating code
+
+First download the latest OpenAPI Spec in YAML format from [here](https://developers.provetcloud.com/resteapi/0.1/) and save it as api-1-original.yml.
+Also make sure you have [oapi-codegen](https://github.com/oapi-codegen/oapi-codegen) installed and in your `$PATH`.
+
+If you want to try code generation on the original file or apply custom fixes, rename it to `api-1.yaml`.
+
+If you want to use the fixes and patches available in this repo, run the following:
+
+```bash
+patch ./api-1-original.yaml api-1.patch -o ./api-1.yaml
+```
+
+Finally, generate the client by using the go toolchain (oapi-codegen **must** be in your PATH):
+
+```bash
+go generate ./...
+```
 
 ### Commandline
 
